@@ -1,6 +1,6 @@
 import type { Ref } from "react";
 import { profile, projects, sections, type Section } from "../desk/content";
-import { ContactForm } from "./contact-form";
+import { CONTACT_FORM_ENABLED, ContactForm } from "./contact-form";
 import { VantaBirds } from "./vanta-birds";
 import styles from "./portfolio.module.css";
 
@@ -125,9 +125,11 @@ export function LightweightPortfolio({ onExplore, exploreRef, notice }: {
                     </a>
                   )}
                 </header>
-                <figure className={styles.projectShot}>
-                  <img src={project.image.src} width={project.image.width} height={project.image.height} loading="lazy" decoding="async" alt={project.image.alt} />
-                </figure>
+                {project.image && (
+                  <figure className={styles.projectShot}>
+                    <img src={project.image.src} width={project.image.width} height={project.image.height} loading="lazy" decoding="async" alt={project.image.alt} />
+                  </figure>
+                )}
                 <div className={styles.projectBody}>
                   <div>
                     <p className={styles.projectSummary}>{project.summary}</p>
@@ -164,7 +166,7 @@ export function LightweightPortfolio({ onExplore, exploreRef, notice }: {
           <h2 id="contact-title" className={styles.sectionTitle}>Talk to the duck.<span>I&apos;ll get the message.</span></h2>
           <p>Have a role in mind, a project to talk through, or just want to say hi?</p>
           <a className={styles.email} href={`mailto:${profile.email}`}>{profile.email}</a>
-          <ContactForm />
+          {CONTACT_FORM_ENABLED && <ContactForm />}
           <div className={styles.socials}>{profile.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a>)}</div>
         </section>
       </main>

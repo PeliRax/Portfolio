@@ -1,5 +1,5 @@
 {
-  "name": "my-v0-project",
+  "name": "peli-rax-portfolio",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@10.18.2",
@@ -49,7 +49,6 @@
     "@radix-ui/react-tooltip": "1.1.6",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.1",
-    "@vercel/analytics": "1.3.1",
     "autoprefixer": "^10.4.20",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

@@ -6,6 +6,9 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "preview_urls": false,
+  // pelirax.com must be an active zone on this account, with any existing
+  // records for the bare domain deleted. www redirects here via a Redirect Rule.
+  "routes": [{ "pattern": "pelirax.com", "custom_domain": true }],
   "assets": {
     "directory": "./.next-cloudflare",
     "binding": "ASSETS",
@@ -14,7 +17,8 @@
     "not_found_handling": "404-page"
   },
   "vars": {
-    // Enable only after the sender domain and destination have been verified.
+    // Enable only after the sender domain and destination have been verified,
+    // together with CONTACT_FORM_ENABLED in components/portfolio/contact-form.tsx.
     "CONTACT_ENABLED": "false"
   },
   "send_email": [{

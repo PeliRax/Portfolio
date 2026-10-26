@@ -53,14 +53,24 @@ export class RenderPacer {
   }
 }
 
+/**
+ * While the room is new, shaders are still compiling, textures uploading and
+ * the shadow map baking. Those stalls are not the steady frame rate, so they
+ * must not lower the resolution for the rest of the visit.
+ */
+export const WARMUP_MS = 3000;
+
 /** Sample only consecutive animation frames. An intentional pause is not lag. */
 export class AnimationPerformance {
+  private firstTime: number | null = null;
   private lastTime: number | null = null;
   private elapsed = 0;
   private frames = 0;
   private windows: number[] = [];
 
   observe(now: number, continuing: boolean) {
+    if (this.firstTime === null) this.firstTime = now;
+    if (now - this.firstTime < WARMUP_MS) continuing = false;
     if (!continuing || this.lastTime === null) {
       this.lastTime = now;
       this.elapsed = this.frames = 0;

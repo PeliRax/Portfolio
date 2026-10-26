@@ -59,11 +59,12 @@ export type Project = {
   timeline: string;
   builtWith?: string;
   live?: Link;
-  image: { src: string; width: number; height: number; alt: string };
+  /** A screenshot of the live product. Optional until there is one. */
+  image?: { src: string; width: number; height: number; alt: string };
 };
 
 /**
- * Featured work, newest first. Used by the portfolio page's Work section and
+ * Featured work, in display order. Used by the portfolio page's Work section and
  * the room's Projects tab (the laptop), which both lay each project out the
  * same way: header, screenshot, overview, "What I did", and details.
  */
@@ -91,6 +92,24 @@ export const projects: Project[] = [
       height: 790,
       alt: "The Wisegames home page: “A little curiosity. Every day.” beside a ring of game icons.",
     },
+  },
+  {
+    slug: "toybox-studio",
+    name: "Toybox Studio",
+    tagline: "A browser music studio for building, sharing and remixing tracks.",
+    summary:
+      "Toybox Studio is a browser-based music studio where you build arrangements with animated performers, edit note patterns and share what you make. It comes with 108 synthesized instruments, 324 patterns and 20 editable example arrangements. You can compose without signing in, then sign in to save private drafts, publish tracks or create remixes that credit the original.",
+    highlights: [
+      "Kept audio scheduling out of React: one shared transport clock drives all eight performers, and sound changes wait for the next beat or bar.",
+      "Built sign-in, track storage and sharing with Clerk, Cloudflare Pages Functions and D1: private drafts, public discovery, and remixes that keep credit to the original.",
+      "Rejected stale saves and enforced storage limits under concurrent requests with server-side ownership checks, version-checked updates and atomic SQL.",
+      "Kept work safe across accounts: an unfinished arrangement survives sign-in, and delayed responses can't carry private state into a different account.",
+      "68 unit tests, 192 API checks against isolated databases and test accounts, and an offline audio harness that renders 432 patterns to catch silence, invalid samples and excessive output.",
+    ],
+    role: "Personal full-stack project",
+    stack: ["TypeScript", "React", "Next.js", "Tone.js", "Zustand", "Cloudflare Pages Functions", "D1 (SQLite)", "Clerk"],
+    timeline: "Released October 2026",
+    live: { label: "thetoybox.studio", href: "https://thetoybox.studio" },
   },
 ];
 

@@ -27,6 +27,7 @@ import { Console, Controller, SynthLaptop } from "./side-desk";
 import { GymCorner } from "./gym";
 import { useSceneRendering } from "./scene-activity";
 import { CameraMotion, dampToRest } from "./camera-motion";
+import { perfRequested } from "./perf-hud";
 
 export const BACKGROUND = "#07070b";
 
@@ -228,6 +229,8 @@ function Lights() {
 function ShadowSetup() {
   const scene = useThree((s) => s.scene);
   const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera);
+  const { requestFrame } = useSceneRendering();
   useEffect(() => {
     const worldScale = new THREE.Vector3();
     scene.updateMatrixWorld(true);
@@ -237,10 +240,26 @@ function ShadowSetup() {
       // Thin rubber straps stay clean without oversized baked/self shadows.
       mesh.castShadow = !mesh.userData.receiveOnly && !mesh.userData.shadowless && !isTooSmallToShadow(mesh, worldScale);
       mesh.receiveShadow = !mesh.userData.shadowless;
+      // Textures upload the first time they are drawn; do it now, behind the
+      // loading screen, rather than on the first look toward each wall.
+      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        const maps = material as THREE.MeshStandardMaterial;
+        if (maps.map) gl.initTexture(maps.map);
+        if (maps.emissiveMap) gl.initTexture(maps.emissiveMap);
+      }
     });
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = true;
-  }, [scene, gl]);
+    // Likewise shaders: each material's program would otherwise compile on the
+    // frame it first appears, a stall of tens of milliseconds each.
+    const started = performance.now();
+    gl.compileAsync(scene, camera)
+      .catch((error: unknown) => console.warn("Shader warm-up failed:", error))
+      .finally(() => {
+        if (perfRequested()) console.info(`[perf] +${(performance.now() / 1000).toFixed(1)}s warmed up shaders and textures in ${(performance.now() - started).toFixed(0)} ms`);
+        requestFrame();
+      });
+  }, [scene, gl, camera, requestFrame]);
   return null;
 }
 

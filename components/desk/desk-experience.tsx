@@ -13,6 +13,8 @@ import { isSoundOn, setSoundOn, squeak, subscribeToSound } from "./audio";
 import { DRAG_SLOP, FACINGS, look, nearestFacing, setYaw, type Facing } from "./look";
 import { SceneActivity, usePageVisible } from "./scene-activity";
 import { PerfHud, PerfProbe, perfRequested } from "./perf-hud";
+import { releaseLandscape, usePhonePortrait } from "./orientation";
+import { RotatePrompt } from "./rotate-prompt";
 
 const DuckRunner = dynamic(() => import("./duck-runner"), {
   ssr: false,
@@ -42,8 +44,14 @@ export function DeskExperience({ onExit, onUnsupported, found, onFindDuck }: {
   const [ready, setReady] = useState(false);
   // Keep model detail; reduce pixel work progressively on slower GPUs.
   const [maxDpr, setMaxDpr] = useState(1.25);
-  const reduceResolution = useCallback(() => setMaxDpr((dpr) => Math.max(0.75, dpr - 0.25)), []);
+  const reduceResolution = useCallback(() => {
+    if (perfRequested()) console.info("[perf] sustained slow animation: lowering the canvas resolution a step");
+    setMaxDpr((dpr) => Math.max(0.75, dpr - 0.25));
+  }, []);
   const pageVisible = usePageVisible();
+  // A phone held upright gets a rotate screen; the scene pauses beneath it.
+  const sideways = usePhonePortrait();
+  useEffect(() => releaseLandscape, []);
   const [explored, setExplored] = useState(false);
   const soundOn = useSyncExternalStore(subscribeToSound, isSoundOn, () => false);
   const [facing, setFacing] = useState<Facing>(() => nearestFacing());
@@ -140,13 +148,14 @@ export function DeskExperience({ onExit, onUnsupported, found, onFindDuck }: {
           onPointerMissed={back}
           onCreated={(state) => { if (process.env.NODE_ENV === "development") (window as unknown as { __desk?: unknown }).__desk = state; setReady(true); }}
         >
-          <SceneActivity running={pageVisible && !runnerOpen} onContextLost={onUnsupported} onSlow={reduceResolution}>
+          <SceneActivity running={pageVisible && !runnerOpen && !sideways} onContextLost={onUnsupported} onSlow={reduceResolution}>
             <DeskScene active={active} found={found} greeting={ready && !explored && !active} onSelect={select} onBack={back} onFindDuck={findDuck} onPlayRunner={openRunner} />
           </SceneActivity>
           {perf && <PerfProbe />}
         </Canvas>
       </div>
       {perf && <PerfHud />}
+      {sideways && <RotatePrompt />}
 
       {ready && !active && facing === "left" && (
         <button ref={runnerLauncher} onClick={openRunner} className={`${pill} fixed bottom-7 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap`}>

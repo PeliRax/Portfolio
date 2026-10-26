@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ContactForm } from "../portfolio/contact-form";
+import { CONTACT_FORM_ENABLED, ContactForm } from "../portfolio/contact-form";
 import * as Tabs from "@radix-ui/react-tabs";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
@@ -91,15 +91,17 @@ function ProjectList({ inPanel }: { inPanel: boolean }) {
             )}
           </div>
           <p className="text-[15px] leading-6 text-violet-100/90">{project.tagline}</p>
-          <img
-            src={project.image.src}
-            width={project.image.width}
-            height={project.image.height}
-            alt={project.image.alt}
-            loading="lazy"
-            decoding="async"
-            className="mt-4 h-auto w-full rounded-lg ring-1 ring-white/10"
-          />
+          {project.image && (
+            <img
+              src={project.image.src}
+              width={project.image.width}
+              height={project.image.height}
+              alt={project.image.alt}
+              loading="lazy"
+              decoding="async"
+              className="mt-4 h-auto w-full rounded-lg ring-1 ring-white/10"
+            />
+          )}
           <p className="mt-4 text-sm leading-6 text-white/70">{project.summary}</p>
 
           <p className="mt-6 text-[13px] font-medium text-white/55">What I did</p>
@@ -266,9 +268,18 @@ function SectionBody({
 
       {comingSoon && <p className="mt-6 text-sm leading-6 text-white/60">{comingSoon}</p>}
 
+      {section.id === "contact" && !CONTACT_FORM_ENABLED && (
+        <a
+          href={`mailto:${profile.email}`}
+          className="mt-6 inline-flex min-h-11 items-center text-xl font-medium text-violet-100 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+        >
+          {profile.email}
+        </a>
+      )}
+
       {links && <Links links={links} />}
 
-      {section.id === "contact" && <ContactForm />}
+      {section.id === "contact" && CONTACT_FORM_ENABLED && <ContactForm />}
     </>
   );
 }

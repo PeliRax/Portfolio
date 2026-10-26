@@ -103,12 +103,14 @@ test("sustained slow motion still triggers adaptive resolution; isolated stutter
   const slow = new AnimationPerformance();
   let now = 0, declines = 0;
   slow.observe(now, false);
-  for (let i = 0; i < 120; i++) if (slow.observe(now += 1000 / 30, true)) declines++;
+  // The first seconds are warm-up (shader compiles, texture uploads) and never count.
+  for (let i = 0; i < 60; i++) assert.equal(slow.observe(now += 1000 / 30, true), false);
+  for (let i = 0; i < 240; i++) if (slow.observe(now += 1000 / 30, true)) declines++;
   assert.ok(declines > 0);
   const normal = new AnimationPerformance();
   normal.observe(0, false);
   now = 0;
-  for (let i = 0; i < 180; i++) assert.equal(normal.observe(now += i === 25 ? 100 : 1000 / 60, true), false);
+  for (let i = 0; i < 480; i++) assert.equal(normal.observe(now += i === 250 ? 100 : 1000 / 60, true), false);
 });
 
 test("drawing is paced to a steady divisor of the display rate and never drops a request", () => {

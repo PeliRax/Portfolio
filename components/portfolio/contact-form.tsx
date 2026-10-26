@@ -3,6 +3,10 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { profile } from "../desk/content";
 
+// Keep in step with CONTACT_ENABLED in wrangler.jsonc. While email sending isn't
+// set up, both views show the email link instead of a form that can't deliver.
+export const CONTACT_FORM_ENABLED = false;
+
 const inputClass = "mt-2 min-h-12 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-3 text-base text-white placeholder:text-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300";
 
 export function ContactForm() {
