@@ -3,7 +3,7 @@
 import { Component, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { LightweightPortfolio } from "./lightweight-portfolio";
-import { DESKTOP_ROOM_QUERY, preferredView, type PortfolioView } from "./view-preference";
+import { preferredView, type PortfolioView } from "./view-preference";
 
 // Nothing from the room (including Three.js) is evaluated or fetched until mounted.
 const Room = dynamic(() => import("../desk/desk-experience").then((module) => module.DeskExperience), {
@@ -12,18 +12,13 @@ const Room = dynamic(() => import("../desk/desk-experience").then((module) => mo
 });
 
 function subscribe(notify: () => void) {
-  const query = window.matchMedia(DESKTOP_ROOM_QUERY);
-  query.addEventListener("change", notify);
   window.addEventListener("popstate", notify);
-  return () => {
-    query.removeEventListener("change", notify);
-    window.removeEventListener("popstate", notify);
-  };
+  return () => window.removeEventListener("popstate", notify);
 }
 
 function snapshot(): PortfolioView {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return preferredView(window.location.search, window.matchMedia(DESKTOP_ROOM_QUERY).matches, !!connection?.saveData);
+  return preferredView(window.location.search, !!connection?.saveData);
 }
 const serverSnapshot = (): PortfolioView => "portfolio";
 

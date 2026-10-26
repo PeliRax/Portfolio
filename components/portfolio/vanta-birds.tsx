@@ -20,7 +20,7 @@ const OPTIONS = {
   colorMode: "lerpGradient",
   birdSize: 1.2,
   wingSpan: 25,
-  speedLimit: 2,
+  speedLimit: 1,
   separation: 40,
   alignment: 30,
   cohesion: 25,
