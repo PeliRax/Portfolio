@@ -95,10 +95,10 @@ export const projects: Project[] = [
   },
   {
     slug: "toybox-studio",
-    name: "Toybox Studio",
+    name: "ToyBox Studio",
     tagline: "A browser music studio for building, sharing and remixing tracks.",
     summary:
-      "Toybox Studio is a browser-based music studio where you build arrangements with animated performers, edit note patterns and share what you make. It comes with 108 synthesized instruments, 324 patterns and 20 editable example arrangements. You can compose without signing in, then sign in to save private drafts, publish tracks or create remixes that credit the original.",
+      "ToyBox Studio is a browser-based music studio where you build arrangements with animated performers, edit note patterns and share what you make. It comes with 108 synthesized instruments, 324 patterns and 20 editable example arrangements. You can compose without signing in, then sign in to save private drafts, publish tracks or create remixes that credit the original.",
     highlights: [
       "Kept audio scheduling out of React: one shared transport clock drives all eight performers, and sound changes wait for the next beat or bar.",
       "Built sign-in, track storage and sharing with Clerk, Cloudflare Pages Functions and D1: private drafts, public discovery, and remixes that keep credit to the original.",
@@ -110,6 +110,12 @@ export const projects: Project[] = [
     stack: ["TypeScript", "React", "Next.js", "Tone.js", "Zustand", "Cloudflare Pages Functions", "D1 (SQLite)", "Clerk"],
     timeline: "Released October 2026",
     live: { label: "thetoybox.studio", href: "https://thetoybox.studio" },
+    image: {
+      src: "/images/work/toybox-studio/stage.webp",
+      width: 1280,
+      height: 760,
+      alt: "The ToyBox Studio stage: seven animated performers playing the Neon Postcard example beat.",
+    },
   },
 ];
 
