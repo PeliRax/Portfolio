@@ -17,10 +17,14 @@ export const metadata: Metadata = {
     url: profile.website,
     siteName: 'Peli Rax',
     title: 'Peli Rax | Software Engineer',
-    description: 'Peli Rax',
+    description: 'Full-stack software engineer (React, TypeScript, Node.js). Builder of Wisegames and ToyBox Studio.',
     locale: 'en_US',
   },
-  twitter: { card: 'summary', title: 'Peli Rax | Software Engineer', description: 'Peli Rax' },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Peli Rax | Software Engineer',
+    description: 'Full-stack software engineer (React, TypeScript, Node.js). Builder of Wisegames and ToyBox Studio.',
+  },
 }
 
 export const viewport: Viewport = { themeColor: '#09080d', width: 'device-width', initialScale: 1 };
