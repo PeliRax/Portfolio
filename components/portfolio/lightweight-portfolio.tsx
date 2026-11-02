@@ -92,7 +92,7 @@ export function LightweightPortfolio({ onExplore, exploreRef, notice }: {
           <p className={styles.status}><span className={styles.statusDot} /> Based in Texas, open to full-time roles</p>
           <h1 id="intro-title">Peli Rax<span>Software engineer.</span></h1>
           <p className={styles.intro}>I build for the web,<br />and tinker with games on the side.</p>
-          <p className={styles.description}>A computer science graduate who works mostly in Next.js and TypeScript, and also enjoys Godot, C#, C++, and C. Here&apos;s a little of what I do, and who I am outside the editor.</p>
+          <p className={styles.description}>Four years building production web and mobile apps in React, TypeScript, C#/.NET and SQL, from intern to lead developer. Here&apos;s a little of what I do, and who I am outside the editor.</p>
           <div className={styles.actions}>
             <a className={styles.primary} href="#work">Take a look around</a>
             <a className={styles.textLink} href={`mailto:${profile.email}`}>Say hello</a>
@@ -111,6 +111,20 @@ export function LightweightPortfolio({ onExplore, exploreRef, notice }: {
 
         <section id="work" className={styles.section} aria-labelledby="work-title">
           <h2 id="work-title" className={styles.sectionTitle}>At the keyboard.</h2>
+          <div className={styles.experience}>
+            <h3>Experience</h3>
+            {sections.experience.entries?.filter((entry) => !isPlaceholder(entry.heading)).map((entry) => (
+              <article key={entry.heading} className={styles.job}>
+                <header>
+                  <h4>{entry.heading}</h4>
+                  {entry.meta && <span>{entry.meta}</span>}
+                </header>
+                {entry.text && <p>{entry.text}</p>}
+                {entry.points && <ul className={styles.highlights}>{entry.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+              </article>
+            ))}
+          </div>
+          <h3 className={styles.projectsTitle}>Projects</h3>
           <div className={styles.projects}>
             {projects.map((project) => (
               <article key={project.slug} className={styles.project} aria-labelledby={`project-${project.slug}`}>

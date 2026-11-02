@@ -65,6 +65,19 @@
 .sectionTitle { font-size: clamp(30px, 6vw, 44px); font-weight: 560; line-height: 1.12; letter-spacing: -.045em; margin-bottom: 32px; }
 .sectionTitle span { display: block; color: #af8ed7; }
 
+/* Experience: one row per role, newest first, above the projects. */
+.experience { margin-bottom: 72px; }
+.experience > h3, .projectsTitle { font-size: 14px; font-weight: 600; color: var(--soft); }
+.experience > h3 { margin-bottom: 14px; }
+.projectsTitle { margin-bottom: 28px; }
+.job { padding: 24px 0; border-top: 1px solid var(--rule); }
+.job:last-child { border-bottom: 1px solid var(--rule); }
+.job header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+.job h4 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.job header span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.job p { margin-top: 8px; max-width: 62ch; font-size: 15px; line-height: 1.75; color: var(--soft); }
+.job .highlights { margin-top: 14px; }
+
 /* Work: every project laid out the same way, so two read as a set.
    Header, screenshot, then overview + "What I did" beside a details block. */
 .project { display: grid; gap: 22px; }
