@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CONTACT_FORM_ENABLED, ContactForm } from "../portfolio/contact-form";
 import * as Tabs from "@radix-ui/react-tabs";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import {
   getSectionGroup,
   profile,
@@ -13,6 +13,7 @@ import {
   sections,
   type Entry,
   type Link,
+  type Project,
   type Section,
   type SectionId,
 } from "./content";
@@ -68,85 +69,171 @@ function Links({ links, className = "mt-6" }: { links: Link[]; className?: strin
   );
 }
 
-/** Each project in the same order as the portfolio page: header, screenshot, overview, what I did, details. */
-function ProjectList({ inPanel }: { inPanel: boolean }) {
-  const Name = inPanel ? "h3" : "h4";
+/** One project laid out like the portfolio page: header, screenshot, overview, what I did, details. */
+function ProjectDetails({ project, Name }: { project: Project; Name: "h3" | "h4" }) {
+  return (
+    <>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <Name className="text-xl font-semibold tracking-tight">{project.name}</Name>
+        {project.live && (
+          <a
+            href={project.live.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+          >
+            {project.live.label}
+            <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        )}
+      </div>
+      <p className="text-[15px] leading-6 text-violet-100/90">{project.tagline}</p>
+      {project.image && (
+        <img
+          src={project.image.src}
+          width={project.image.width}
+          height={project.image.height}
+          alt={project.image.alt}
+          loading="lazy"
+          decoding="async"
+          className="mt-4 h-auto w-full rounded-lg ring-1 ring-white/10"
+        />
+      )}
+      <p className="mt-4 text-sm leading-6 text-white/70">{project.summary}</p>
+
+      <p className="mt-6 text-[13px] font-medium text-white/55">What I did</p>
+      <ul className="mt-2 space-y-2">
+        {project.highlights.map((point) => (
+          <li
+            key={point}
+            className="relative pl-4 text-sm leading-6 text-white/75 before:absolute before:left-0 before:top-[0.6rem] before:h-1.5 before:w-1.5 before:rounded-full before:bg-[#a855f7]/70"
+          >
+            {point}
+          </li>
+        ))}
+      </ul>
+
+      <dl className="mt-6 grid gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm">
+        <div>
+          <dt className="text-[12px] text-white/50">Role</dt>
+          <dd className="mt-0.5 text-white/85">{project.role}</dd>
+        </div>
+        <div>
+          <dt className="text-[12px] text-white/50">Timeline</dt>
+          <dd className="mt-0.5 text-white/85">{project.timeline}</dd>
+        </div>
+        <div>
+          <dt className="text-[12px] text-white/50">Stack</dt>
+          <dd className="mt-1.5">
+            <ul className="flex flex-wrap gap-1.5">
+              {project.stack.map((tech) => (
+                <li key={tech} className="rounded-md bg-violet-300/[0.09] px-2 py-0.5 text-[13px] text-violet-100/85">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        {project.builtWith && (
+          <div>
+            <dt className="text-[12px] text-white/50">Built with</dt>
+            <dd className="mt-0.5 text-white/85">{project.builtWith}</dd>
+          </div>
+        )}
+      </dl>
+    </>
+  );
+}
+
+/** The plain view keeps every project on one page. */
+function ProjectList() {
   return (
     <div className="mt-6">
       {projects.map((project) => (
         <article key={project.slug} className="border-t border-white/10 py-7 first:pt-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <Name className="text-xl font-semibold tracking-tight">{project.name}</Name>
-            {project.live && (
-              <a
-                href={project.live.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
-              >
-                {project.live.label}
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            )}
-          </div>
-          <p className="text-[15px] leading-6 text-violet-100/90">{project.tagline}</p>
-          {project.image && (
-            <img
-              src={project.image.src}
-              width={project.image.width}
-              height={project.image.height}
-              alt={project.image.alt}
-              loading="lazy"
-              decoding="async"
-              className="mt-4 h-auto w-full rounded-lg ring-1 ring-white/10"
-            />
-          )}
-          <p className="mt-4 text-sm leading-6 text-white/70">{project.summary}</p>
-
-          <p className="mt-6 text-[13px] font-medium text-white/55">What I did</p>
-          <ul className="mt-2 space-y-2">
-            {project.highlights.map((point) => (
-              <li
-                key={point}
-                className="relative pl-4 text-sm leading-6 text-white/75 before:absolute before:left-0 before:top-[0.6rem] before:h-1.5 before:w-1.5 before:rounded-full before:bg-[#a855f7]/70"
-              >
-                {point}
-              </li>
-            ))}
-          </ul>
-
-          <dl className="mt-6 grid gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm">
-            <div>
-              <dt className="text-[12px] text-white/50">Role</dt>
-              <dd className="mt-0.5 text-white/85">{project.role}</dd>
-            </div>
-            <div>
-              <dt className="text-[12px] text-white/50">Timeline</dt>
-              <dd className="mt-0.5 text-white/85">{project.timeline}</dd>
-            </div>
-            <div>
-              <dt className="text-[12px] text-white/50">Stack</dt>
-              <dd className="mt-1.5">
-                <ul className="flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <li key={tech} className="rounded-md bg-violet-300/[0.09] px-2 py-0.5 text-[13px] text-violet-100/85">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-            {project.builtWith && (
-              <div>
-                <dt className="text-[12px] text-white/50">Built with</dt>
-                <dd className="mt-0.5 text-white/85">{project.builtWith}</dd>
-              </div>
-            )}
-          </dl>
+          <ProjectDetails project={project} Name="h4" />
         </article>
       ))}
     </div>
+  );
+}
+
+/**
+ * The room's panel shows one project at a time. The switcher stays pinned to
+ * the top while you read, and each project ends with a link to the next, so
+ * moving between them never means scrolling past the one before.
+ */
+function ProjectTabs() {
+  const [active, setActive] = useState(projects[0].slug);
+  const [pinned, setPinned] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const marker = useRef<HTMLDivElement>(null);
+  const next = projects[(projects.findIndex((project) => project.slug === active) + 1) % projects.length];
+
+  // The switcher only gets a backdrop once it's pinned and text scrolls beneath it.
+  useEffect(() => {
+    const scroller = marker.current?.closest("[data-panel-scroll]");
+    if (!marker.current || !scroller) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setPinned(!entry.isIntersecting && entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0)),
+      { root: scroller },
+    );
+    observer.observe(marker.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const show = (slug: string) => {
+    setActive(slug);
+    // If the reader is partway down a project, start the new one at its top.
+    const scroller = root.current?.closest("[data-panel-scroll]");
+    if (!root.current || !scroller) return;
+    const offset = root.current.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+    if (offset < 0) scroller.scrollTop += offset;
+  };
+
+  return (
+    <Tabs.Root ref={root} value={active} onValueChange={show} className="mt-3">
+      <div ref={marker} className="h-px" aria-hidden="true" />
+      <Tabs.List
+        aria-label="Projects"
+        data-pinned={pinned}
+        className="sticky top-0 z-10 -mx-6 grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2 border-b border-transparent px-6 py-3 transition-colors md:-mx-8 md:px-8 data-[pinned=true]:border-white/10 data-[pinned=true]:bg-[#0d0c12]/95 data-[pinned=true]:backdrop-blur"
+      >
+        {projects.map((project) => (
+          <Tabs.Trigger
+            key={project.slug}
+            value={project.slug}
+            className="group min-h-11 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 text-left transition-colors hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 data-[state=active]:border-[#a855f7]/70 data-[state=active]:bg-[#a855f7]/[0.08] data-[state=active]:shadow-[0_0_14px_-4px_rgba(168,85,247,0.6)]"
+          >
+            <span className="block truncate text-sm font-semibold text-white/70 group-data-[state=active]:text-white">{project.name}</span>
+            <span className="block truncate text-xs text-white/45">{project.live?.label ?? project.role}</span>
+          </Tabs.Trigger>
+        ))}
+      </Tabs.List>
+
+      {projects.map((project) => (
+        <Tabs.Content
+          key={project.slug}
+          value={project.slug}
+          className="rounded-sm pt-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300"
+        >
+          <ProjectDetails project={project} Name="h3" />
+          {projects.length > 1 && (
+            <button
+              onClick={() => show(next.slug)}
+              className="mt-6 flex min-h-14 w-full items-center justify-between gap-4 rounded-xl border border-white/10 px-4 py-3 text-left transition-colors hover:border-white/25 hover:bg-white/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            >
+              <span>
+                <span className="block text-[12px] text-white/50">Next project</span>
+                <span className="block text-[15px] font-semibold">{next.name}</span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-violet-200" aria-hidden="true" />
+            </button>
+          )}
+        </Tabs.Content>
+      ))}
+    </Tabs.Root>
   );
 }
 
@@ -264,7 +351,7 @@ function SectionBody({
         )
       )}
 
-      {section.id === "projects" && <ProjectList inPanel={inPanel} />}
+      {section.id === "projects" && (inPanel ? <ProjectTabs /> : <ProjectList />)}
 
       {comingSoon && <p className="mt-6 text-sm leading-6 text-white/60">{comingSoon}</p>}
 
@@ -352,12 +439,14 @@ export function InfoPanel({ section, ducks, soundOn, onClose, onSelect }: PanelP
               </Tabs.Trigger>
             ))}
           </Tabs.List>
-          <div ref={scrollArea} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-10 pt-6 md:px-8">
+          {/* Top padding lives on each tab's content, not here, so sticky headers inside pin flush to the top.
+              `relative` keeps absolutely positioned bits (screen-reader labels) clipped by this scroller. */}
+          <div ref={scrollArea} data-panel-scroll className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-10 md:px-8">
             {group.sections.map((id) => (
               <Tabs.Content
                 key={id}
                 value={id}
-                className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300"
+                className="rounded-sm pt-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300"
               >
                 <SectionBody section={sections[id]} ducks={ducks} soundOn={soundOn} inPanel />
               </Tabs.Content>
@@ -365,7 +454,7 @@ export function InfoPanel({ section, ducks, soundOn, onClose, onSelect }: PanelP
           </div>
         </Tabs.Root>
       ) : (
-        <div ref={scrollArea} className="relative mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-10 md:px-8">
+        <div ref={scrollArea} data-panel-scroll className="relative mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-10 md:px-8">
           {section.title !== title && <h3 className="mb-3 text-lg font-medium text-violet-100">{section.title}</h3>}
           <SectionBody section={section} ducks={ducks} soundOn={soundOn} inPanel />
         </div>
