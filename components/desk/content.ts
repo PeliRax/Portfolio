@@ -72,11 +72,11 @@ export const projects: Project[] = [
   {
     slug: "wisegames",
     name: "Wisegames",
-    tagline: "Fourteen daily learning games, live in two weeks.",
+    tagline: "Fourteen daily learning games, plus online party play.",
     summary:
       "Wisegames gives everyone the same short puzzle each day in fourteen games, and every round ends by teaching the player something real. Parliament adds online party play for up to eight friends, each with an owl of their own. It's free, needs no account and tracks no one.",
     highlights: [
-      "Took fourteen daily games and an eighteen-game online party mode from the first daily puzzle to public launch in two weeks.",
+      "Designed and launched fourteen daily puzzle games and an eighteen-game online party mode.",
       "Built server-authoritative multiplayer on Cloudflare Durable Objects: the server checks every answer, owns the clocks and scoring, and keeps answers private until the round ends.",
       "Turned open data from Wikidata, WordNet, Natural Earth and Wikimedia Commons into 51,780 answers across 378 categories, with checksums and a review of every change.",
       "Tracked down a Workers runtime quirk that made 1,094 date-based answers wrong online, and brought it to zero.",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     ],
     role: "Solo project: product, design and engineering",
     stack: ["Next.js 16", "React 19", "TypeScript", "Cloudflare Workers", "Durable Objects"],
-    timeline: "First daily puzzle 3 Oct 2026, public launch 17 Oct, ongoing",
+    timeline: "Launched October 2026, ongoing",
     live: { label: "wisegames.gg", href: "https://wisegames.gg" },
     image: {
       src: "/images/work/wisegames/home.webp",
