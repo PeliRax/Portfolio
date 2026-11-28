@@ -34,3 +34,10 @@ next-env.d.ts
 
 # résumé source and PDF (has a phone number)
 /resume/
+
+# AI assistant files: kept locally, never committed (any folder depth)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.mcp.json
