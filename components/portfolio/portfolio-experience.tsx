@@ -3,7 +3,7 @@
 import { Component, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { LightweightPortfolio } from "./lightweight-portfolio";
-import { preferredView, type PortfolioView } from "./view-preference";
+import { LANDING_PHONE_QUERY, preferredView, type PortfolioView } from "./view-preference";
 
 // Nothing from the room (including Three.js) is evaluated or fetched until mounted.
 const Room = dynamic(() => import("../desk/desk-experience").then((module) => module.DeskExperience), {
@@ -18,7 +18,7 @@ function subscribe(notify: () => void) {
 
 function snapshot(): PortfolioView {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return preferredView(window.location.search, !!connection?.saveData);
+  return preferredView(window.location.search, !!connection?.saveData, window.matchMedia(LANDING_PHONE_QUERY).matches);
 }
 const serverSnapshot = (): PortfolioView => "portfolio";
 
